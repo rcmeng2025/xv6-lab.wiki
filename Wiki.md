@@ -10,3 +10,7 @@ b syscall or b *0x80001cf8
 c  
 layout src or layout asm  
 p /x p->name
+
+# 中文
+## 阶段总结1-系统调用
+以xx为例
