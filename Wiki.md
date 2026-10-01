@@ -54,6 +54,6 @@ _%: %.o $(ULIB) $U/user.ld
 	$(OBJDUMP) -S $@ > $*.asm
 	$(OBJDUMP) -t $@ | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > $*.sym
 ```
-
+`li a7, SYS_open`(li: load immediate)将SYS_open的值放进a7寄存器中，而后ecall。
 
 
