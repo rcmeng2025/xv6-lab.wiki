@@ -29,7 +29,19 @@ open:
 ```
 为什么/user/cat.c调用open就会进入上面这段代码呢？
 
-通过Makefile完成的。
+通过Makefile完成的。当执行make qemu后，qemu依赖fs.img，fs.img依赖UPROGS，UPROGS依赖_cat，最后_cat依赖ULIB，而usys.o就在ULIB中，至此完成了cat.o和usys.o的连接，合成了_cat。
+```
+qemu: check-qemu-version newfs.img $K/kernel fs.img
+	$(QEMU) $(QEMUOPTS)
+```
+```
+fs.img: mkfs/mkfs README $(UEXTRA) $(UPROGS)
+	mkfs/mkfs fs.img README $(UEXTRA) $(UPROGS)
+```
+```
+UPROGS=\
+	$U/_cat\
+```
 ```
 ULIB = $U/ulib.o $U/usys.o $U/printf.o $U/umalloc.o
 
@@ -42,3 +54,6 @@ _%: %.o $(ULIB) $U/user.ld
 	$(OBJDUMP) -S $@ > $*.asm
 	$(OBJDUMP) -t $@ | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > $*.sym
 ```
+
+
+
