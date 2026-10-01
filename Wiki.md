@@ -29,7 +29,7 @@ open:
 ```
 为什么/user/cat.c调用open就会进入上面这段代码呢？
 
-通过Makefile完成的。当执行make qemu后，qemu依赖fs.img，fs.img依赖UPROGS，UPROGS依赖_cat，最后_cat依赖ULIB，而usys.o就在ULIB中，至此完成了cat.o和usys.o的连接，合成了_cat。
+通过Makefile完成的。当执行make qemu后，qemu依赖fs.img，fs.img依赖UPROGS，UPROGS依赖_cat，最后_cat依赖ULIB，而usys.o就在ULIB中，至此完成了cat.o和usys.o的连接，合成了可执行文件_cat。
 ```
 qemu: check-qemu-version newfs.img $K/kernel fs.img
 	$(QEMU) $(QEMUOPTS)
