@@ -62,3 +62,5 @@ _%: %.o $(ULIB) $U/user.ld
 
 
 
+# Glossary
+`CSR` Control and Status Reg
