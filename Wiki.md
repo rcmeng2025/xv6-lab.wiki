@@ -56,4 +56,9 @@ _%: %.o $(ULIB) $U/user.ld
 ```
 `li a7, SYS_open`(li: load immediate)将SYS_open的值放进a7寄存器中，而后ecall。
 
+`ecall`后具体发生了什么？
+
+`ecall`使cpu从`User-mode`进入`Supervisor-mode`，将`stvec`寄存器内部的值存入`PC`，此时`stvec`寄存器存的是`uservec`代码的虚拟地址，所以接下来cpu会执行`uservec`的代码(/kernel/trampoline.S)。
+
+
 
