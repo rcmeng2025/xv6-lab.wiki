@@ -64,7 +64,9 @@ _%: %.o $(ULIB) $U/user.ld
 
 usertrap的主要作用是调用syscall()，syscall()根据内存中当前进程的trapframe->a7确定具体的系统调用(eg.open)，而后执行对应函数。
 
+为什么`stvec`寄存器存了`kernelvec`的地址？
 
+答：在xv6操作系统启动阶段，`trapinithart`->`w_stvec((uint64)kernelvec)`
 
 # Glossary
 `CSR` Control and Status Reg
