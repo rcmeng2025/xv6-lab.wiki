@@ -60,14 +60,18 @@ _%: %.o $(ULIB) $U/user.ld
 
 `ecall`使cpu从`User-mode`进入`Supervisor-mode`，将`stvec`寄存器内部的值存入`PC`，此时`stvec`寄存器存的是`uservec`代码的虚拟地址，所以接下来cpu会执行`uservec`的代码(/kernel/trampoline.S)。
 
-`uservec`把当前cpu核内通用寄存器保存到内存中当前进程的`trapframe`结构体里面;修改`sp`使栈从用户栈变为内核栈；修改`satp`切换内核页表;调用`usertrap()`。
+为什么`stvec`寄存器存了`uservec`的地址？
+答：内核初次启动在返回用户态之前会通过`w_stvec(trampoline_uservec);`(prepare_return)写入`uservec`的地址。
+
+`uservec`把当前cpu核内通用寄存器保存到内存中当前进程的`trapframe`结构体里面，刚才存入a7寄存器的SYS_open也被保存到了内存中进程的trapframe里面;修改`sp`使栈从用户栈变为内核栈；修改`satp`切换内核页表;调用`usertrap()`。
 
 usertrap的主要作用是调用syscall()，syscall()根据内存中当前进程的trapframe->a7确定具体的系统调用(eg.open)，而后执行对应函数。
 
-为什么`stvec`寄存器存了`kernelvec`或`uservec`的地址？
+为什么`stvec`寄存器也会存`kernelvec`的地址？
 
-答：在xv6操作系统启动阶段，`trapinithart`->`w_stvec((uint64)kernelvec)`; 内核态返回用户态之前会`w_stvec(trampoline_uservec);`
+答：在xv6操作系统启动阶段，`trapinithart`->`w_stvec((uint64)kernelvec)`; 用户态进入内核态后在`usertrap`里`w_stvec((uint64)kernelvec)`
 
 # Glossary
 `CSR` Control and Status Reg
 `satp` Supervisor Address Translation and Protection 存页表地址
+`stvec` Supervisor Trap Vector
