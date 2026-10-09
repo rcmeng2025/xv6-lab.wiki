@@ -73,5 +73,7 @@ usertrap的主要作用是调用syscall()，syscall()根据内存中当前进程
 
 # Glossary
 `CSR` Control and Status Reg
+
 `satp` Supervisor Address Translation and Protection 存页表地址
+
 `stvec` Supervisor Trap Vector
