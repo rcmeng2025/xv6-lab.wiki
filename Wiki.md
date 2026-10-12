@@ -77,3 +77,6 @@ usertrap的主要作用是调用syscall()，syscall()根据内存中当前进程
 `satp` Supervisor Address Translation and Protection 存页表地址
 
 `stvec` Supervisor Trap Vector
+
+# Q&A
+### 怎么理解`typedef uint64 *pagetable_t;`?
